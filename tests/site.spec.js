@@ -125,3 +125,14 @@ test('no sideways scrolling on a phone', async ({ page }) => {
     expect(overflow).toBeLessThanOrEqual(0);
   }
 });
+
+test('desktop hero keeps the results panel readable beside the heading', async ({ page }) => {
+  await page.setViewportSize({ width: 1350, height: 900 });
+  const layout = await page.evaluate(() => {
+    const heading = document.querySelector('.hero h1').getBoundingClientRect();
+    const report = document.querySelector('.hero .run').getBoundingClientRect();
+    return { headingRight: heading.right, reportLeft: report.left, reportWidth: report.width };
+  });
+  expect(layout.reportWidth).toBeGreaterThanOrEqual(280);
+  expect(layout.headingRight).toBeLessThanOrEqual(layout.reportLeft);
+});
