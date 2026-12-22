@@ -24,6 +24,14 @@ test('all main sections are present', async ({ page }) => {
   }
 });
 
+test('navigation buttons reach each section', async ({ page }) => {
+  for (const id of ['services', 'experience', 'skills', 'members']) {
+    await page.locator(`nav a[href="#${id}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
+});
+
 test('education and certificate details are not shown', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Education' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Certificates' })).toHaveCount(0);
@@ -51,10 +59,20 @@ test('typography and footer styling are consistent', async ({ page }) => {
 });
 
 test('test report shows progress when rerun', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   const firstResult = page.locator('.run li').first();
   await page.locator('#rerun').click();
   await expect(firstResult).toHaveClass(/wait/);
   await expect(firstResult).not.toHaveClass(/wait/, { timeout: 1500 });
+  await expect(page.locator('#runFeedback')).toHaveText('Replaying test results…');
+});
+
+test('test report still responds when reduced motion is enabled', async ({ page }) => {
+  await expect(page.locator('#runFeedback')).toBeEmpty();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#rerun').click();
+  await expect(page.locator('#runFeedback')).toHaveText(/^Results refreshed at .+\.$/);
+  await expect(page.locator('.run li').first()).not.toHaveClass(/wait/);
 });
 
 test('phone number is not shown publicly', async ({ page }) => {
@@ -101,7 +119,9 @@ test('members content is locked for visitors', async ({ page }) => {
 });
 
 test('no sideways scrolling on a phone', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
+  for (const width of [320, 375, 768, 1024]) {
+    await page.setViewportSize({ width, height: 800 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  }
 });

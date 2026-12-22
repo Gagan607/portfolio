@@ -25,9 +25,9 @@ button:hover,.btn:hover{transform:translateY(-2px);background:#315b3b;border-col
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8bbd55;outline-offset:3px}
 .ghost{background:transparent;color:var(--ink);border-color:#ffffff60}
 .ghost:hover{background:#ffffff18;border-color:#fff}
-section{padding:76px 0}
-section>h2{margin-bottom:30px}
-section>h2::after{display:block;width:44px;height:4px;margin-top:14px;border-radius:4px;background:#9ad850;content:""}
+section{padding:56px 0}
+section>h2{margin-bottom:20px}
+section>h2::after{display:block;width:44px;height:4px;margin-top:10px;border-radius:4px;background:#9ad850;content:""}
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,6vw,80px);align-items:center;margin-top:22px;padding:clamp(32px,6vw,74px);overflow:hidden;border:1px solid #284032;border-radius:28px;background:#14251c;color:#f3f6ed}
 .hero::before{position:absolute;z-index:-1;inset:0;content:"";background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px),radial-gradient(ellipse at 80% 20%,#91d94c26,transparent 44%);background-size:32px 32px,32px 32px,auto;mask-image:linear-gradient(90deg,transparent,#000)}
 .hero::after{position:absolute;z-index:-1;right:9%;top:12%;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 24px 8px #a9ed6540;content:"";animation:pulse 2.8s ease-in-out infinite}
@@ -46,6 +46,8 @@ section>h2::after{display:block;width:44px;height:4px;margin-top:14px;border-rad
 .run h3{margin:0 0 16px;font-size:1.15rem}
 .run li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff1c;color:#dce3d9;font-size:.87rem}
 .run li::after{content:"✓ PASS";color:#c7ff83;font-size:.7rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.run-feedback{margin:10px 0 0;color:#dce3d9;font-size:.82rem;text-align:center}
+#runFeedback:empty{display:none}
 .run li:nth-child(1){animation-delay:.2s}.run li:nth-child(2){animation-delay:.35s}.run li:nth-child(3){animation-delay:.5s}.run li:nth-child(4){animation-delay:.65s}.run li:nth-child(5){animation-delay:.8s}.run li:nth-child(6){animation-delay:.95s}
 ul{padding-left:20px}
 .run ul{list-style:none;padding:0;margin:0}
@@ -94,11 +96,11 @@ dialog::backdrop{background:#101b16a6;backdrop-filter:blur(3px)}
 @keyframes hero-enter{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 @keyframes result-enter{from{transform:translateX(22px);filter:blur(3px)}to{transform:translateX(0);filter:blur(0)}}
 @media(max-width:800px){html{scroll-padding-top:132px}nav{gap:14px}.hero{grid-template-columns:1fr;gap:28px}.run{max-width:560px;width:100%}}
-@media(max-width:600px){html{scroll-padding-top:160px}.wrap{padding:0 18px}nav{gap:11px;padding:12px 0}nav b{width:100%;margin-bottom:2px}nav a{font-size:.86rem}.hero{margin-top:12px;padding:30px 22px;border-radius:20px}h1{font-size:clamp(2.55rem,12vw,4rem)}h1 span{white-space:normal}section{padding:56px 0}.job{grid-template-columns:1fr;gap:8px;padding:20px}.run{padding:19px}.cta{border-radius:18px}}
+@media(max-width:600px){html{scroll-padding-top:160px}.wrap{padding:0 18px}nav{gap:11px;padding:12px 0}nav b{width:100%;margin-bottom:2px}nav a{font-size:.86rem}.hero{margin-top:12px;padding:30px 22px;border-radius:20px}h1{font-size:clamp(2.55rem,12vw,4rem)}h1 span{white-space:normal}section{padding:40px 0}.job{grid-template-columns:1fr;gap:8px;padding:20px}.run{padding:19px}.cta{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
 </style></head><body><div id="bar"></div>
 <div class="wrap">
-<nav aria-label="Main navigation"><b>Gagan Bikram Shah</b><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#members">Projects</a><button id="authBtn">Log in</button></nav>
+<nav aria-label="Main navigation"><b>Gagan Bikram Shah</b><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#members">Projects</a><button id="authBtn" type="button">Log in</button></nav>
 <section class="hero"><div>
 <span class="eyebrow">Quality, by design</span>
 <h1>Software Quality <span>Assurance Engineer</span></h1>
@@ -106,7 +108,7 @@ dialog::backdrop{background:#101b16a6;backdrop-filter:blur(3px)}
 <p><a class="btn" href="mailto:gaganbikram.gbs@gmail.com">Email me</a> <a class="btn ghost" href="https://linkedin.com/in/gagan-bikram-shah-44054a139">LinkedIn</a> <a class="btn ghost" href="https://github.com/Gagan607">GitHub</a></p>
 <p class="mute">Bhaktapur, Nepal</p></div>
 <div class="run"><div class="run-head"><span class="run-label">BUG → REPRO → VERIFY</span><span class="run-state">● QA FIELD NOTES</span></div><h3>Results from the field</h3><ul>
-<li>100+ API scenarios validated</li><li>70+ AI prompt scenarios validated</li><li>30+ Keela CRM test scripts</li><li>70% less Keela regression effort</li><li>300+ remittance bugs tracked</li><li>12+ QA engineers mentored</li></ul><button type="button" id="rerun">Run again</button></div></section>
+<li>100+ API scenarios validated</li><li>70+ AI prompt scenarios validated</li><li>30+ Keela CRM test scripts</li><li>70% less Keela regression effort</li><li>300+ remittance bugs tracked</li><li>12+ QA engineers mentored</li></ul><button type="button" id="rerun">Run again</button><p id="runFeedback" class="run-feedback" role="status" aria-live="polite"></p></div></section>
 
 <section id="services"><h2>Ship with fewer surprises</h2><div class="grid">
 <div class="item"><h3>Test automation</h3>Playwright and Cypress suites that take repetitive regression work off your team.</div>
@@ -134,7 +136,7 @@ dialog::backdrop{background:#101b16a6;backdrop-filter:blur(3px)}
 <form id="add" class="item" hidden><h3>Add an item</h3>
 <select name="type"><option>Project</option><option>Learning material</option></select>
 <input name="title" placeholder="Title" required><textarea name="text" placeholder="Short description"></textarea>
-<input name="url" type="url" placeholder="https://link" required><button>Add item</button></form></section>
+<input name="url" type="url" placeholder="https://link" required><button type="submit">Add item</button></form></section>
 <div class="cta"><h2>Have a release coming up?</h2><p>Tell me what you are building and where quality worries you.</p><a class="btn" href="mailto:gaganbikram.gbs@gmail.com?subject=QA%20enquiry">Start a conversation</a></div>
 <footer class="site-footer"><p class="mute">© <span id="year"></span> Gagan Bikram Shah. All rights reserved.</p></footer></div>
 
@@ -145,7 +147,7 @@ dialog::backdrop{background:#101b16a6;backdrop-filter:blur(3px)}
 <label>Password<input name="pass" type="password" placeholder="At least 8 characters" minlength="8" required></label>
 <label class="show"><input type="checkbox" id="showPw"> Show password</label>
 <p id="msg" role="alert"></p>
-<button id="go" class="wide"></button>
+<button id="go" class="wide" type="submit"></button>
 <p><a href="#" id="reset">Forgot password?</a></p>
 <button type="button" class="ghost wide" id="close">Cancel</button></form></dialog>
 
@@ -208,9 +210,21 @@ $('reset').onclick=async e=>{e.preventDefault();if(!auth)return say('Accounts ar
 $('add').onsubmit=async e=>{e.preventDefault();const f=e.target;
   try{await db.collection('items').add({...Object.fromEntries(new FormData(f)),created:Date.now()});f.reset()}catch(err){alert(err.message)}};
 const rows=[...document.querySelectorAll('.run li')];let timers=[];
-function run(){timers.forEach(clearTimeout);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  rows.forEach(r=>r.classList.add('wait'));timers=rows.map((r,i)=>setTimeout(()=>r.classList.remove('wait'),600*(i+1)))}
-$('rerun').onclick=run;run();
+function runReport(announce){
+  timers.forEach(clearTimeout);
+  rows.forEach(r=>r.classList.add('wait'));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    rows.forEach(r=>r.classList.remove('wait'));
+    $('runFeedback').textContent=announce?'Results refreshed at '+new Date().toLocaleTimeString()+'.':'';
+    return;
+  }
+  $('runFeedback').textContent=announce?'Replaying test results…':'';
+  timers=rows.map((r,i)=>setTimeout(()=>{
+    r.classList.remove('wait');
+    if(announce&&i===rows.length-1)$('runFeedback').textContent='Results refreshed.';
+  },600*(i+1)));
+}
+$('rerun').onclick=()=>runReport(true);runReport(false);
 const revealTargets=document.querySelectorAll('section:not(.hero)>h2,.job,.grid .item,.cta');
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
