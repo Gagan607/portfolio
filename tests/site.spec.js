@@ -19,9 +19,42 @@ test('contact links point to the right places', async ({ page }) => {
 });
 
 test('all main sections are present', async ({ page }) => {
-  for (const name of ['Ship with fewer surprises', 'Experience', 'Skills', 'Education and certificates', 'Projects and learning materials']) {
+  for (const name of ['Ship with fewer surprises', 'Experience', 'Skills', 'Projects and learning materials']) {
     await expect(page.getByRole('heading', { name })).toBeVisible();
   }
+});
+
+test('education and certificate details are not shown', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'Education' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Certificates' })).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('Trinity International College');
+  await expect(page.locator('body')).not.toContainText('Professional Diploma in Software Testing');
+});
+
+test('experience headings put each company before the role', async ({ page }) => {
+  await expect(page.locator('#experience .job h3')).toHaveText([
+    'Cloco Nepal Inc. — QA Engineer',
+    'FourtyTwo Tech [Keela] — QA Engineer',
+    'Citytech Group — Intern, Trainee & Associate QA',
+  ]);
+});
+
+test('typography and footer styling are consistent', async ({ page }) => {
+  const fonts = await page.evaluate(() =>
+    ['body', 'h1', 'h2', 'button', '.run-label'].map(selector =>
+      getComputedStyle(document.querySelector(selector)).fontFamily
+    )
+  );
+  expect(new Set(fonts).size).toBe(1);
+  await expect(page.locator('.site-footer')).toContainText(/© \d{4} Gagan Bikram Shah\. All rights reserved\./);
+  await expect(page.locator('.site-footer')).toHaveCSS('text-align', 'center');
+});
+
+test('test report shows progress when rerun', async ({ page }) => {
+  const firstResult = page.locator('.run li').first();
+  await page.locator('#rerun').click();
+  await expect(firstResult).toHaveClass(/wait/);
+  await expect(firstResult).not.toHaveClass(/wait/, { timeout: 1500 });
 });
 
 test('phone number is not shown publicly', async ({ page }) => {
