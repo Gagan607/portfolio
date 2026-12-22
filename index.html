@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gagan Bikram Shah, QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#14213d;--mute:#526078;--line:#d8deea;--blue:#2f4fd8;--pass:#12805c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1628;--card:#182238;--ink:#e8edf8;--mute:#a5b1c9;--line:#2c3955;--blue:#8da2ff;--pass:#4fd1a1;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 .6em}
+h1{font-size:clamp(2.6rem,7vw,4.8rem)}h2{font-size:2rem}h3{font-size:1.15rem}
+a{color:var(--blue)}nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding-top:20px}nav b{margin-right:auto}
+button,.btn{font:600 1rem Figtree,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer;text-decoration:none}
+.ghost{background:none;color:var(--blue)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.run{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.run li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.run li::after{content:"✓ passed";color:var(--pass);font-weight:600;white-space:nowrap}
+ul{padding-left:20px}.run ul{list-style:none;padding:0;margin:0}
+.job{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-bottom:28px}.job small,.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;overflow-wrap:anywhere}
+input,select,textarea{font:inherit;width:100%;padding:10px;margin:6px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(380px,92vw);padding:24px}
+dialog::backdrop{background:#0008}[hidden]{display:none!important}
+@media(max-width:720px){.hero,.job{grid-template-columns:1fr;gap:12px}}
+
+/* refresh */
+:root{--bg:#f7f6ff;--card:#fff;--ink:#17123a;--mute:#5a567a;--line:#e3e0f5;--blue:#5b3df5;--pass:#087a55}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0b24;--card:#1a1638;--ink:#f1efff;--mute:#b4afd6;--line:#322c5c;--blue:#a996ff;--pass:#4fe0ac}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0}nav a{text-decoration:none;font-weight:600}
+button,.btn{border-radius:99px;display:inline-block;transition:transform .15s}button:hover,.btn:hover{transform:translateY(-2px)}
+.hero{margin-top:12px;padding:56px 40px;border:0;border-radius:28px;color:#fff;background:radial-gradient(circle at 90% 10%,#b3246f,transparent 55%),linear-gradient(135deg,#1d1160,#4a27c9)}
+.hero .btn{background:#fff;color:#2a1890;border-color:#fff}.hero .ghost{background:none;color:#fff}.hero .mute{color:#ddd8ff}
+.run{background:#ffffff14;border-color:#ffffff40;box-shadow:0 20px 50px #0005}.run li{border-color:#ffffff30}.hero .run li::after{color:#7dffc9}
+section{border:0}h2{font-size:clamp(2rem,4vw,2.8rem)}
+.item{border-radius:20px;transition:transform .2s,border-color .2s}div.item:hover{transform:translateY(-5px);border-color:var(--blue)}
+.job{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.cta{text-align:center;background:var(--card);border-radius:28px;padding:48px 24px}
+@media(max-width:720px){.hero{padding:32px 20px}nav{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1;background:none;color:var(--blue)}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.wide{width:100%}.show input{width:auto;margin:0 6px 0 0}#msg:empty{display:none}#msg{color:var(--blue);font-weight:600}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b3246f,#7a5cff);z-index:20}
+.hero .run li.wait{opacity:.4}.hero .run li.wait::after{content:"running";color:#fff}
+#rerun{margin-top:14px;width:100%}nav a.on{color:var(--ink);border-bottom:3px solid var(--blue)}
+</style></head><body><div id="bar"></div>
+<div class="wrap">
+<nav><b>Gagan Bikram Shah</b><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#members">Members</a><button id="authBtn">Log in</button></nav>
+<section class="hero"><div>
+<h1>Software Quality Assurance Engineer</h1>
+<p>Quality Assurance Engineer with 4+ years of experience across web and mobile applications, specializing in manual, API, and automation testing. Skilled in the full STLC from test planning and case design through execution, defect tracking, and release sign-off across CRM, HRM, fintech, remittance, and AI/language-learning platforms. Built automated regression suites with Playwright that cut manual regression efforts, validated 100+ API scenarios for third-party integrations, and mentored a team of 12+ QA engineers on testing standards. Comfortable owning quality end-to-end in fast-moving Agile teams.</p>
+<p><a class="btn" href="mailto:gaganbikram.gbs@gmail.com">Email me</a> <a class="btn ghost" href="https://linkedin.com/in/gagan-bikram-shah-44054a139">LinkedIn</a> <a class="btn ghost" href="https://github.com/Gagan607">GitHub</a></p>
+<p class="mute">Bhaktapur, Nepal</p></div>
+<div class="run"><h3>Results from the field</h3><ul>
+<li>100+ API scenarios validated</li><li>70+ AI prompt scenarios validated</li><li>30+ Keela CRM test scripts</li><li>70% less Keela regression effort</li><li>300+ remittance bugs tracked</li><li>12+ QA engineers mentored</li></ul><button type="button" id="rerun">Run again</button></div></section>
+
+<section id="services"><h2>Ship with fewer surprises</h2><div class="grid">
+<div class="item"><h3>Test automation</h3>Playwright and Cypress suites that take repetitive regression work off your team.</div>
+<div class="item"><h3>API testing</h3>Checks on your integrations for accurate, consistent data.</div>
+<div class="item"><h3>Web and mobile QA</h3>Functional, usability and cross-device testing before your users find the bugs.</div>
+<div class="item"><h3>Release assurance</h3>Test planning, defect tracking and release sign-off.</div></div></section>
+
+<section id="experience"><h2>Experience</h2>
+<div class="job"><small>11/2024 – Present<br>Chakupat, Lalitpur</small><div><h3>QA Engineer, Cloco Nepal Inc.</h3><ul>
+<li>Mentored 12+ QA engineers and standardized testing practices.</li><li>Validated 100+ API scenarios for site controller integrations and 70+ AI prompt/response scenarios.</li><li>Logged 200+ bugs on a restaurant reservation system across web, Android and iOS.</li><li>Built Playwright Page Object Model automation (15+ scripts), cutting manual regression effort by 20% across 3 testing phases.</li><li>Tested HRM and Fund Management systems, and supported QA hiring.</li></ul></div></div>
+<div class="job"><small>05/2023 – 09/2024<br>Jhamshikhel, Lalitpur</small><div><h3>QA Engineer, FourtyTwo Tech [Keela]</h3><ul>
+<li>Wrote 30+ automated scripts for Keela CRM, cutting regression effort by 70%.</li><li>Helped release Texting and Zapier integration updates.</li></ul></div></div>
+<div class="job"><small>05/2022 – 05/2023<br>Kamaladi, Kathmandu</small><div><h3>Intern, Trainee, then Associate QA, Citytech Group</h3><ul>
+<li>Contributed to the City Remit Japan release and tracked 300+ bugs.</li><li>Wrote its user manual, authored test cases and tested APIs and forms.</li></ul></div></div></section>
+
+<section id="skills"><h2>Skills</h2><div class="grid">
+<div class="item"><h3>Testing</h3>Manual, UI, regression and confirmation, API (Postman), performance (k6, JMeter), OWASP security, cross-browser and device</div>
+<div class="item"><h3>Automation and data</h3>Playwright and Cypress with JavaScript, SQL and database validation</div>
+<div class="item"><h3>Tools and process</h3>JIRA, Linear, GitHub, Zapier, Agile and Scrum, SDLC and STLC</div>
+<div class="item"><h3>Working style</h3>Risk-based judgment, collaboration, adaptability, mentorship, ownership</div></div></section>
+
+<section><h2>Education and certificates</h2>
+<p><b>B.Sc. CSIT</b>, Trinity International College, 2016 – 2020</p>
+<p><a href="https://www.udemy.com/certificate/UC-b818c96b-0b6e-4c1a-a8f9-d11f0e7d3bc1">Professional Diploma in Software Testing &amp; Quality Assurance</a>, 09/2024</p>
+<p><a href="https://deerwalktrainingcenter.com/studentcertificate/DTC-20220606-001">DWC - S008 - QA, Deerwalk Training Center</a>, 05/2022</p></section>
+
+<section id="members"><h2>Projects and learning materials</h2>
+<p id="status" class="mute">Sign up or log in to see them.</p>
+<div id="content" class="grid"></div>
+<form id="add" class="item" hidden><h3>Add an item</h3>
+<select name="type"><option>Project</option><option>Learning material</option></select>
+<input name="title" placeholder="Title" required><textarea name="text" placeholder="Short description"></textarea>
+<input name="url" type="url" placeholder="https://link" required><button>Add item</button></form></section>
+<div class="cta"><h2>Have a release coming up?</h2><p>Tell me what you are building and where quality worries you.</p><a class="btn" href="mailto:gaganbikram.gbs@gmail.com?subject=QA%20enquiry">Start a conversation</a></div>
+<p class="mute">© Gagan Bikram Shah</p></div>
+
+<dialog id="dlg"><form id="auth">
+<div class="tabs"><button type="button" id="tIn">Log in</button><button type="button" id="tUp">Sign up</button></div>
+<h3 id="head"></h3><p id="hint" class="mute"></p>
+<label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<input name="pass" type="password" placeholder="At least 8 characters" minlength="8" required></label>
+<label class="show"><input type="checkbox" id="showPw"> Show password</label>
+<p id="msg" role="alert"></p>
+<button id="go" class="wide"></button>
+<p><a href="#" id="reset">Forgot password?</a></p>
+<button type="button" class="ghost wide" id="close">Cancel</button></form></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const OWNER='gaganbikram.gbs@gmail.com', $=id=>document.getElementById(id);
+const ready=window.firebase&&window.firebaseConfig&&!firebaseConfig.apiKey.startsWith('PASTE');
+let auth,db,stop;
+const say=t=>$('msg').textContent=t;
+$('close').onclick=()=>$('dlg').close();
+$('authBtn').onclick=()=>auth&&auth.currentUser?auth.signOut():$('dlg').showModal();
+function card(d){
+  const x=d.data(),el=document.createElement('div');el.className='item';
+  for(const [tag,t] of [['h3',x.title],['small',x.type],['p',x.text]]){const n=document.createElement(tag);n.textContent=t||'';el.append(n)}
+  if(/^https:\/\//.test(x.url)){const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent='Open';el.append(a)}
+  if(auth.currentUser.email===OWNER){const b=document.createElement('button');b.className='ghost';b.textContent='Delete';b.style.marginLeft='12px';b.onclick=()=>confirm('Delete this item?')&&d.ref.delete().catch(e=>alert(e.message));el.append(b)}
+  return el;
+}
+if(ready){
+  firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
+  auth.onAuthStateChanged(u=>{
+    if(stop)stop();$('content').replaceChildren();
+    $('authBtn').textContent=u?'Log out':'Log in';
+    $('add').hidden=!(u&&u.email===OWNER&&u.emailVerified);
+    $('status').textContent=u?'Signed in as '+u.email:'Sign up or log in to see them.';
+    if(u){$('dlg').close();stop=db.collection('items').orderBy('created','desc').onSnapshot(s=>{
+      $('content').replaceChildren(...s.docs.map(card));
+      if(s.empty)$('content').textContent='Nothing has been added yet.';
+    },e=>$('status').textContent='Could not load items: '+e.message)}
+  });
+}else $('status').textContent='Member login is not set up yet.';
+let up=false;
+const nice={'auth/email-already-in-use':'That email already has an account. Choose Log in.','auth/invalid-credential':'Email or password is incorrect.','auth/invalid-email':'Enter a valid email address.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check your internet and try again.'};
+const explain=e=>nice[e.code]||'Something went wrong. Please try again.';
+function mode(v){up=v;say('');
+  $('tIn').setAttribute('aria-pressed',!v);$('tUp').setAttribute('aria-pressed',v);
+  $('head').textContent=v?'Create your account':'Welcome back';
+  $('hint').textContent=v?'Free access to projects and learning materials.':'Log in to continue.';
+  $('go').textContent=v?'Create account':'Log in';$('reset').hidden=v;
+  $('auth').pass.autocomplete=v?'new-password':'current-password'}
+$('tIn').onclick=()=>mode(false);$('tUp').onclick=()=>mode(true);mode(false);
+$('showPw').onchange=e=>$('auth').pass.type=e.target.checked?'text':'password';
+$('auth').onsubmit=async e=>{
+  e.preventDefault();if(!auth)return say('Accounts are not available yet. Please check back soon.');
+  const f=e.target,m=f.email.value,p=f.pass.value;
+  $('go').disabled=true;$('go').textContent='Please wait…';
+  try{
+    if(up){const c=await auth.createUserWithEmailAndPassword(m,p);await c.user.sendEmailVerification()}
+    else await auth.signInWithEmailAndPassword(m,p);
+    f.reset();f.pass.type='password';mode(false);
+  }catch(err){say(explain(err))}
+  $('go').disabled=false;$('go').textContent=up?'Create account':'Log in';
+};
+$('reset').onclick=async e=>{e.preventDefault();if(!auth)return say('Accounts are not available yet.');
+  const m=$('auth').email;if(!m.value||!m.checkValidity())return say('Type your email above first.');
+  try{await auth.sendPasswordResetEmail(m.value);say('If that email has an account, a reset link is on its way.')}catch(err){say(explain(err))}};
+$('add').onsubmit=async e=>{e.preventDefault();const f=e.target;
+  try{await db.collection('items').add({...Object.fromEntries(new FormData(f)),created:Date.now()});f.reset()}catch(err){alert(err.message)}};
+const rows=[...document.querySelectorAll('.run li')];let timers=[];
+function run(){timers.forEach(clearTimeout);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  rows.forEach(r=>r.classList.add('wait'));timers=rows.map((r,i)=>setTimeout(()=>r.classList.remove('wait'),450*(i+1)))}
+$('rerun').onclick=run;run();
+const links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{
+  const d=document.documentElement;$('bar').style.transform='scaleX('+(d.scrollTop/(d.scrollHeight-d.clientHeight||1))+')';
+  links.forEach(a=>{const r=document.querySelector(a.hash).getBoundingClientRect();a.classList.toggle('on',r.top<200&&r.bottom>200)});
+},{passive:true});
+</script></body></html>

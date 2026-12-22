@@ -1,0 +1,74 @@
+const { test, expect } = require('@playwright/test');
+
+// Block Firebase and fonts so tests are fast, offline-safe and never touch real accounts.
+test.beforeEach(async ({ page }) => {
+  await page.route(/gstatic\.com|googleapis\.com/, r => r.abort());
+  await page.goto('/');
+});
+
+test('front page shows the introduction', async ({ page }) => {
+  await expect(page).toHaveTitle(/Gagan Bikram Shah/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software Quality Assurance Engineer');
+  await expect(page.getByText('4+ years of experience')).toBeVisible();
+});
+
+test('contact links point to the right places', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:gaganbikram.gbs@gmail.com');
+  await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /linkedin\.com\/in\/gagan-bikram-shah/);
+  await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Gagan607');
+});
+
+test('all main sections are present', async ({ page }) => {
+  for (const name of ['Ship with fewer surprises', 'Experience', 'Skills', 'Education and certificates', 'Projects and learning materials']) {
+    await expect(page.getByRole('heading', { name })).toBeVisible();
+  }
+});
+
+test('phone number is not shown publicly', async ({ page }) => {
+  await expect(page.locator('body')).not.toContainText('9860070670');
+});
+
+test('login dialog opens and tabs switch', async ({ page }) => {
+  await page.locator('#authBtn').click();
+  await expect(page.locator('#dlg')).toBeVisible();
+  await expect(page.locator('#head')).toHaveText('Welcome back');
+  await page.locator('#tUp').click();
+  await expect(page.locator('#head')).toHaveText('Create your account');
+  await expect(page.locator('#go')).toHaveText('Create account');
+  await page.locator('#close').click();
+  await expect(page.locator('#dlg')).toBeHidden();
+});
+
+test('show password toggles the field type', async ({ page }) => {
+  await page.locator('#authBtn').click();
+  const pass = page.locator('input[name=pass]');
+  await expect(pass).toHaveAttribute('type', 'password');
+  await page.locator('#showPw').check();
+  await expect(pass).toHaveAttribute('type', 'text');
+});
+
+test('short password is rejected by the form', async ({ page }) => {
+  await page.locator('#authBtn').click();
+  await page.locator('input[name=email]').fill('a@b.com');
+  await page.locator('input[name=pass]').fill('123');
+  expect(await page.locator('#auth').evaluate(f => f.checkValidity())).toBe(false);
+});
+
+test('without Firebase the form shows a friendly message', async ({ page }) => {
+  await page.locator('#authBtn').click();
+  await page.locator('input[name=email]').fill('a@b.com');
+  await page.locator('input[name=pass]').fill('longenough1');
+  await page.locator('#go').click();
+  await expect(page.locator('#msg')).toContainText('not available');
+});
+
+test('members content is locked for visitors', async ({ page }) => {
+  await expect(page.locator('#add')).toBeHidden();
+  await expect(page.locator('#content .item')).toHaveCount(0);
+});
+
+test('no sideways scrolling on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

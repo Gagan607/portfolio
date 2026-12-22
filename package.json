@@ -1,0 +1,13 @@
+{
+  "name": "gagan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "start": "http-server . -p 4173"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "http-server": "14.1.1"
+  }
+}
