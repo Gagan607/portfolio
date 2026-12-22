@@ -1,60 +1,111 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gagan Bikram Shah, QA Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#14213d;--mute:#526078;--line:#d8deea;--blue:#2f4fd8;--pass:#12805c}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1628;--card:#182238;--ink:#e8edf8;--mute:#a5b1c9;--line:#2c3955;--blue:#8da2ff;--pass:#4fd1a1;color-scheme:dark}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
-.wrap{max-width:1040px;margin:auto;padding:0 20px}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 .6em}
-h1{font-size:clamp(2.6rem,7vw,4.8rem)}h2{font-size:2rem}h3{font-size:1.15rem}
-a{color:var(--blue)}nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding-top:20px}nav b{margin-right:auto}
-button,.btn{font:600 1rem Figtree,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer;text-decoration:none}
-.ghost{background:none;color:var(--blue)}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
-.run{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.run li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
-.run li::after{content:"✓ passed";color:var(--pass);font-weight:600;white-space:nowrap}
-ul{padding-left:20px}.run ul{list-style:none;padding:0;margin:0}
-.job{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-bottom:28px}.job small,.mute{color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;overflow-wrap:anywhere}
-input,select,textarea{font:inherit;width:100%;padding:10px;margin:6px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(380px,92vw);padding:24px}
-dialog::backdrop{background:#0008}[hidden]{display:none!important}
-@media(max-width:720px){.hero,.job{grid-template-columns:1fr;gap:12px}}
-
-/* refresh */
-:root{--bg:#f7f6ff;--card:#fff;--ink:#17123a;--mute:#5a567a;--line:#e3e0f5;--blue:#5b3df5;--pass:#087a55}
-@media(prefers-color-scheme:dark){:root{--bg:#0e0b24;--card:#1a1638;--ink:#f1efff;--mute:#b4afd6;--line:#322c5c;--blue:#a996ff;--pass:#4fe0ac}}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0}nav a{text-decoration:none;font-weight:600}
-button,.btn{border-radius:99px;display:inline-block;transition:transform .15s}button:hover,.btn:hover{transform:translateY(-2px)}
-.hero{margin-top:12px;padding:56px 40px;border:0;border-radius:28px;color:#fff;background:radial-gradient(circle at 90% 10%,#b3246f,transparent 55%),linear-gradient(135deg,#1d1160,#4a27c9)}
-.hero .btn{background:#fff;color:#2a1890;border-color:#fff}.hero .ghost{background:none;color:#fff}.hero .mute{color:#ddd8ff}
-.run{background:#ffffff14;border-color:#ffffff40;box-shadow:0 20px 50px #0005}.run li{border-color:#ffffff30}.hero .run li::after{color:#7dffc9}
-section{border:0}h2{font-size:clamp(2rem,4vw,2.8rem)}
-.item{border-radius:20px;transition:transform .2s,border-color .2s}div.item:hover{transform:translateY(-5px);border-color:var(--blue)}
-.job{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.cta{text-align:center;background:var(--card);border-radius:28px;padding:48px 24px}
-@media(max-width:720px){.hero{padding:32px 20px}nav{position:static}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1;background:none;color:var(--blue)}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
-.wide{width:100%}.show input{width:auto;margin:0 6px 0 0}#msg:empty{display:none}#msg{color:var(--blue);font-weight:600}
-#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b3246f,#7a5cff);z-index:20}
-.hero .run li.wait{opacity:.4}.hero .run li.wait::after{content:"running";color:#fff}
-#rerun{margin-top:14px;width:100%}nav a.on{color:var(--ink);border-bottom:3px solid var(--blue)}
+:root{--bg:#f4f5f0;--card:#fff;--ink:#17231d;--mute:#67736b;--line:#dfe5dd;--green:#b7f36b;--green-dark:#25452d;--red:#ff786b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'DM Sans',system-ui,sans-serif}
+body::before{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none;background-image:radial-gradient(#31493812 .8px,transparent .8px);background-size:18px 18px}
+.wrap{max-width:1160px;margin:auto;padding:0 28px}
+h1,h2,h3{font-family:inherit;line-height:1.15;margin:0 0 .65em;letter-spacing:-.035em}
+h1{font-size:clamp(2.8rem,6.4vw,5.35rem);max-width:720px;line-height:1.02}
+h1 span{color:var(--green);white-space:nowrap}
+h2{font-size:clamp(2rem,4vw,2.8rem)}h3{font-size:1.2rem}
+p{margin:.6em 0 1em}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:16px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav b{margin-right:auto;font-size:1.08rem;font-weight:700;letter-spacing:-.04em}
+nav b::before{content:"GB";display:inline-grid;place-items:center;width:34px;height:34px;margin-right:9px;border-radius:10px;background:var(--green);color:#17231d;font-size:.77rem;font-weight:600;letter-spacing:0}
+nav a{text-decoration:none;font-weight:600;color:var(--mute);transition:color .2s}
+nav a:hover,nav a.on{color:var(--ink)}
+button,.btn{display:inline-block;padding:11px 19px;border:1px solid var(--green-dark);border-radius:10px;background:var(--green-dark);color:#fff;font:600 .95rem 'DM Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background-color .2s,border-color .2s}
+button:hover,.btn:hover{transform:translateY(-2px);background:#315b3b;border-color:#315b3b}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8bbd55;outline-offset:3px}
+.ghost{background:transparent;color:var(--ink);border-color:#ffffff60}
+.ghost:hover{background:#ffffff18;border-color:#fff}
+section{padding:76px 0}
+section>h2{margin-bottom:30px}
+section>h2::after{display:block;width:44px;height:4px;margin-top:14px;border-radius:4px;background:#9ad850;content:""}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,6vw,80px);align-items:center;margin-top:22px;padding:clamp(32px,6vw,74px);overflow:hidden;border:1px solid #284032;border-radius:28px;background:#14251c;color:#f3f6ed}
+.hero::before{position:absolute;z-index:-1;inset:0;content:"";background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px),radial-gradient(ellipse at 80% 20%,#91d94c26,transparent 44%);background-size:32px 32px,32px 32px,auto;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero::after{position:absolute;z-index:-1;right:9%;top:12%;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 24px 8px #a9ed6540;content:"";animation:pulse 2.8s ease-in-out infinite}
+.eyebrow,.run-label,.job small,.item small,.mono{font-family:inherit;letter-spacing:.04em}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;color:#c4d6bf;font-size:.76rem;text-transform:uppercase}
+.eyebrow::before{width:8px;height:8px;border-radius:50%;background:var(--green);content:""}
+.hero p{max-width:650px;color:#c5d0c5}
+.hero .mute{color:#a9b7aa}
+.hero .btn{background:var(--green);border-color:var(--green);color:#17231d}
+.hero .btn:hover{background:#c7ff83;border-color:#c7ff83}
+.hero .run{position:relative}
+.run{padding:24px;border:1px solid #ffffff26;border-radius:18px;background:#ffffff0b;box-shadow:0 22px 64px #0002}
+.run-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.run-label{color:#aab8aa;font-size:.68rem}
+.run-state{padding:5px 9px;border:1px solid #a9ed6540;border-radius:99px;color:#c7ff83;font-size:.68rem;font-weight:600;letter-spacing:.04em}
+.run h3{margin:0 0 16px;font-size:1.15rem}
+.run li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff1c;color:#dce3d9;font-size:.87rem}
+.run li::after{content:"✓ PASS";color:#c7ff83;font-size:.7rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.run li:nth-child(1){animation-delay:.2s}.run li:nth-child(2){animation-delay:.35s}.run li:nth-child(3){animation-delay:.5s}.run li:nth-child(4){animation-delay:.65s}.run li:nth-child(5){animation-delay:.8s}.run li:nth-child(6){animation-delay:.95s}
+ul{padding-left:20px}
+.run ul{list-style:none;padding:0;margin:0}
+.job{display:grid;grid-template-columns:220px 1fr;gap:28px;margin-bottom:18px;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:transform .2s,border-color .2s}
+.job:hover{transform:translateY(-3px);border-color:#a9c48e}
+.job h3 span{color:var(--mute);font-size:.82em;font-weight:500;letter-spacing:0}
+.job small,.mute{color:var(--mute)}
+.job ul{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
+.item{position:relative;padding:23px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere;transition:transform .22s,border-color .22s,box-shadow .22s}
+div.item:hover{transform:translateY(-5px);border-color:#a7c984;box-shadow:0 14px 34px #253d2410}
+#services .item::before{display:block;margin-bottom:20px;color:#82977c;font-size:.72rem;font-weight:600;letter-spacing:.04em;content:"TEST TYPE / 0" counter(service)}
+#services .grid{counter-reset:service}
+#services .item{counter-increment:service}
+input,select,textarea{width:100%;padding:11px 13px;margin:6px 0 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:100px;resize:vertical}
+dialog{width:min(420px,92vw);padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0003}
+dialog::backdrop{background:#101b16a6;backdrop-filter:blur(3px)}
+[hidden]{display:none!important}
+.cta{margin:28px 0 18px;padding:clamp(36px,7vw,68px) 24px;text-align:center;border:1px solid #c9d6c0;border-radius:24px;background:linear-gradient(135deg,#edf5e7,#fff)}
+.cta h2{margin-bottom:12px}
+.cta h2::after{display:none}
+.cta p{color:var(--mute)}
+.site-footer{text-align:center;padding:8px 0 28px}
+.site-footer p{margin:0}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{flex:1;background:transparent;color:var(--ink);border-color:var(--line)}
+.tabs button[aria-pressed=true]{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+.wide{width:100%}
+.show input{width:auto;margin:0 6px 0 0}
+#msg:empty{display:none}
+#msg{color:#a3342a;font-weight:600}
+#bar{position:fixed;top:0;left:0;z-index:20;width:100%;height:3px;transform:scaleX(0);transform-origin:0 50%;background:var(--green-dark)}
+.hero .run li.wait{opacity:.4}
+.hero .run li.wait::after{content:"RUNNING";color:#fff}
+#rerun{width:100%;margin-top:16px;background:transparent;border-color:#ffffff60;color:#f3f6ed;font-size:.85rem}
+#rerun:hover{background:#ffffff18;border-color:#fff}
+.hero>div:first-child{animation:hero-enter .8s cubic-bezier(.2,.75,.25,1) both}
+.hero>.run{animation:hero-enter .8s .18s cubic-bezier(.2,.75,.25,1) both}
+.run{overflow:hidden}
+.run li{animation:result-enter .65s cubic-bezier(.2,.75,.25,1) both}
+.reveal{opacity:0;transform:translateY(30px);filter:blur(4px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1),filter .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+#services .item:nth-child(2){transition-delay:.1s}#services .item:nth-child(3){transition-delay:.2s}#services .item:nth-child(4){transition-delay:.3s}
+@keyframes pulse{50%{opacity:.45;transform:scale(.75)}}
+@keyframes hero-enter{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes result-enter{from{transform:translateX(22px);filter:blur(3px)}to{transform:translateX(0);filter:blur(0)}}
+@media(max-width:800px){html{scroll-padding-top:132px}nav{gap:14px}.hero{grid-template-columns:1fr;gap:28px}.run{max-width:560px;width:100%}}
+@media(max-width:600px){html{scroll-padding-top:160px}.wrap{padding:0 18px}nav{gap:11px;padding:12px 0}nav b{width:100%;margin-bottom:2px}nav a{font-size:.86rem}.hero{margin-top:12px;padding:30px 22px;border-radius:20px}h1{font-size:clamp(2.55rem,12vw,4rem)}h1 span{white-space:normal}section{padding:56px 0}.job{grid-template-columns:1fr;gap:8px;padding:20px}.run{padding:19px}.cta{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
 </style></head><body><div id="bar"></div>
 <div class="wrap">
-<nav><b>Gagan Bikram Shah</b><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#members">Members</a><button id="authBtn">Log in</button></nav>
+<nav aria-label="Main navigation"><b>Gagan Bikram Shah</b><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#members">Projects</a><button id="authBtn">Log in</button></nav>
 <section class="hero"><div>
-<h1>Software Quality Assurance Engineer</h1>
+<span class="eyebrow">Quality, by design</span>
+<h1>Software Quality <span>Assurance Engineer</span></h1>
 <p>Quality Assurance Engineer with 4+ years of experience across web and mobile applications, specializing in manual, API, and automation testing. Skilled in the full STLC from test planning and case design through execution, defect tracking, and release sign-off across CRM, HRM, fintech, remittance, and AI/language-learning platforms. Built automated regression suites with Playwright that cut manual regression efforts, validated 100+ API scenarios for third-party integrations, and mentored a team of 12+ QA engineers on testing standards. Comfortable owning quality end-to-end in fast-moving Agile teams.</p>
 <p><a class="btn" href="mailto:gaganbikram.gbs@gmail.com">Email me</a> <a class="btn ghost" href="https://linkedin.com/in/gagan-bikram-shah-44054a139">LinkedIn</a> <a class="btn ghost" href="https://github.com/Gagan607">GitHub</a></p>
 <p class="mute">Bhaktapur, Nepal</p></div>
-<div class="run"><h3>Results from the field</h3><ul>
+<div class="run"><div class="run-head"><span class="run-label">BUG → REPRO → VERIFY</span><span class="run-state">● QA FIELD NOTES</span></div><h3>Results from the field</h3><ul>
 <li>100+ API scenarios validated</li><li>70+ AI prompt scenarios validated</li><li>30+ Keela CRM test scripts</li><li>70% less Keela regression effort</li><li>300+ remittance bugs tracked</li><li>12+ QA engineers mentored</li></ul><button type="button" id="rerun">Run again</button></div></section>
 
 <section id="services"><h2>Ship with fewer surprises</h2><div class="grid">
@@ -64,11 +115,11 @@ section{border:0}h2{font-size:clamp(2rem,4vw,2.8rem)}
 <div class="item"><h3>Release assurance</h3>Test planning, defect tracking and release sign-off.</div></div></section>
 
 <section id="experience"><h2>Experience</h2>
-<div class="job"><small>11/2024 – Present<br>Chakupat, Lalitpur</small><div><h3>QA Engineer, Cloco Nepal Inc.</h3><ul>
+<div class="job"><small>11/2024 – Present<br>Chakupat, Lalitpur</small><div><h3>Cloco Nepal Inc. <span>— QA Engineer</span></h3><ul>
 <li>Mentored 12+ QA engineers and standardized testing practices.</li><li>Validated 100+ API scenarios for site controller integrations and 70+ AI prompt/response scenarios.</li><li>Logged 200+ bugs on a restaurant reservation system across web, Android and iOS.</li><li>Built Playwright Page Object Model automation (15+ scripts), cutting manual regression effort by 20% across 3 testing phases.</li><li>Tested HRM and Fund Management systems, and supported QA hiring.</li></ul></div></div>
-<div class="job"><small>05/2023 – 09/2024<br>Jhamshikhel, Lalitpur</small><div><h3>QA Engineer, FourtyTwo Tech [Keela]</h3><ul>
+<div class="job"><small>05/2023 – 09/2024<br>Jhamshikhel, Lalitpur</small><div><h3>FourtyTwo Tech [Keela] <span>— QA Engineer</span></h3><ul>
 <li>Wrote 30+ automated scripts for Keela CRM, cutting regression effort by 70%.</li><li>Helped release Texting and Zapier integration updates.</li></ul></div></div>
-<div class="job"><small>05/2022 – 05/2023<br>Kamaladi, Kathmandu</small><div><h3>Intern, Trainee, then Associate QA, Citytech Group</h3><ul>
+<div class="job"><small>05/2022 – 05/2023<br>Kamaladi, Kathmandu</small><div><h3>Citytech Group <span>— Intern, Trainee &amp; Associate QA</span></h3><ul>
 <li>Contributed to the City Remit Japan release and tracked 300+ bugs.</li><li>Wrote its user manual, authored test cases and tested APIs and forms.</li></ul></div></div></section>
 
 <section id="skills"><h2>Skills</h2><div class="grid">
@@ -76,11 +127,6 @@ section{border:0}h2{font-size:clamp(2rem,4vw,2.8rem)}
 <div class="item"><h3>Automation and data</h3>Playwright and Cypress with JavaScript, SQL and database validation</div>
 <div class="item"><h3>Tools and process</h3>JIRA, Linear, GitHub, Zapier, Agile and Scrum, SDLC and STLC</div>
 <div class="item"><h3>Working style</h3>Risk-based judgment, collaboration, adaptability, mentorship, ownership</div></div></section>
-
-<section><h2>Education and certificates</h2>
-<p><b>B.Sc. CSIT</b>, Trinity International College, 2016 – 2020</p>
-<p><a href="https://www.udemy.com/certificate/UC-b818c96b-0b6e-4c1a-a8f9-d11f0e7d3bc1">Professional Diploma in Software Testing &amp; Quality Assurance</a>, 09/2024</p>
-<p><a href="https://deerwalktrainingcenter.com/studentcertificate/DTC-20220606-001">DWC - S008 - QA, Deerwalk Training Center</a>, 05/2022</p></section>
 
 <section id="members"><h2>Projects and learning materials</h2>
 <p id="status" class="mute">Sign up or log in to see them.</p>
@@ -90,7 +136,7 @@ section{border:0}h2{font-size:clamp(2rem,4vw,2.8rem)}
 <input name="title" placeholder="Title" required><textarea name="text" placeholder="Short description"></textarea>
 <input name="url" type="url" placeholder="https://link" required><button>Add item</button></form></section>
 <div class="cta"><h2>Have a release coming up?</h2><p>Tell me what you are building and where quality worries you.</p><a class="btn" href="mailto:gaganbikram.gbs@gmail.com?subject=QA%20enquiry">Start a conversation</a></div>
-<p class="mute">© Gagan Bikram Shah</p></div>
+<footer class="site-footer"><p class="mute">© <span id="year"></span> Gagan Bikram Shah. All rights reserved.</p></footer></div>
 
 <dialog id="dlg"><form id="auth">
 <div class="tabs"><button type="button" id="tIn">Log in</button><button type="button" id="tUp">Sign up</button></div>
@@ -163,8 +209,16 @@ $('add').onsubmit=async e=>{e.preventDefault();const f=e.target;
   try{await db.collection('items').add({...Object.fromEntries(new FormData(f)),created:Date.now()});f.reset()}catch(err){alert(err.message)}};
 const rows=[...document.querySelectorAll('.run li')];let timers=[];
 function run(){timers.forEach(clearTimeout);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  rows.forEach(r=>r.classList.add('wait'));timers=rows.map((r,i)=>setTimeout(()=>r.classList.remove('wait'),450*(i+1)))}
+  rows.forEach(r=>r.classList.add('wait'));timers=rows.map((r,i)=>setTimeout(()=>r.classList.remove('wait'),600*(i+1)))}
 $('rerun').onclick=run;run();
+const revealTargets=document.querySelectorAll('section:not(.hero)>h2,.job,.grid .item,.cta');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+  }),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+  revealTargets.forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+}
+$('year').textContent=new Date().getFullYear();
 const links=[...document.querySelectorAll('nav a')];
 addEventListener('scroll',()=>{
   const d=document.documentElement;$('bar').style.transform='scaleX('+(d.scrollTop/(d.scrollHeight-d.clientHeight||1))+')';
